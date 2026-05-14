@@ -32,24 +32,24 @@ const submitBtn = document.getElementById('submitBtn');
 // Determine backend URL based on environment (Replace with your deployed backend URL when ready)
 // Example: const BACKEND_URL = "https://touch-of-joy-backend.onrender.com";
 const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:'
-    ? "http://localhost:5000" 
-    : "YOUR_DEPLOYED_BACKEND_URL_HERE"; 
+    ? "http://localhost:5000"
+    : "https://touch-of-joy-xirv.onrender.com";
 
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    
+
     // Change button state
     const originalBtnText = submitBtn.innerText;
     submitBtn.innerText = 'Sending...';
     submitBtn.disabled = true;
     formMessage.innerHTML = '';
-    
+
     const data = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
         message: document.getElementById('message').value
     };
-    
+
     try {
         const response = await fetch(`${BACKEND_URL}/api/contact`, {
             method: 'POST',
@@ -58,9 +58,9 @@ form.addEventListener('submit', async (e) => {
             },
             body: JSON.stringify(data)
         });
-        
+
         const result = await response.json();
-        
+
         if (response.ok) {
             formMessage.innerHTML = `<span class="success-msg"><i class="fas fa-check-circle"></i> ${result.message || 'Message sent successfully!'}</span>`;
             form.reset();
